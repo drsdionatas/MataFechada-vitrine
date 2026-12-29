@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mata Fechada: infiltração no Parque do Ingá</title>
-<meta name="description" content="Jogo 3D de infiltração para Android. Uma missão só, de madrugada, dentro do Parque do Ingá, em Maringá. Grátis e sem internet.">
+<meta name="description" content="Jogo 3D de infiltração para Android. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá. Grátis e sem internet.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Mata Fechada">
-<meta property="og:description" content="Uma missão só, de madrugada, dentro do Parque do Ingá, em Maringá. Jogo de infiltração para Android.">
+<meta property="og:description" content="Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá. Jogo de infiltração para Android.">
 <meta property="og:url" content="https://drsdionatas.github.io/MataFechada-vitrine/">
-<meta property="og:image" content="https://drsdionatas.github.io/MataFechada-vitrine/img/og.jpg">
+<meta property="og:image" content="https://drsdionatas.github.io/MataFechada-vitrine/img/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1016">
 <link rel="icon" href="img/icone.png">
@@ -37,9 +37,9 @@ p{max-width:56ch;text-wrap:pretty}
 /* capa */
 .capa{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--noite);color:#eceee4;overflow:hidden}
 .capa .fundo,.capa .fundo img,.capa .fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.capa .fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,10,14,.86) 4%,rgba(6,10,14,.42) 38%,transparent 66%)}
+.capa .fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,10,14,.92) 6%,rgba(6,10,14,.60) 40%,rgba(6,10,14,.16) 68%,transparent 86%),linear-gradient(78deg,rgba(6,10,14,.66) 4%,rgba(6,10,14,.34) 34%,transparent 60%)}
 .capa .frase{position:relative;padding:0 var(--lado) clamp(30px,6vh,68px);width:100%}
-h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-spacing:-.012em;margin-left:-.03em}
+h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-spacing:-.012em;margin-left:-.03em;text-shadow:0 2px 30px rgba(6,10,14,.6)}
 .capa p{font-size:clamp(20px,1.75vw,25px);line-height:1.4;max-width:34ch;margin:clamp(20px,3vh,34px) 0 26px}
 .capa .junto{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .capa .junto span{color:#c6ccc6}
@@ -83,6 +83,16 @@ h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-sp
 .lampada button:focus-visible{outline-color:var(--luz)}
 .dizer{margin-top:14px;color:#aab3ad;min-height:1.5em}
 
+/* manhã e madrugada na mesma cena */
+.horas{position:relative;overflow:hidden;background:#05080b;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;--x:52%}
+.horas img{width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
+.horas img+img{position:absolute;left:0;top:-1px;height:calc(100% + 2px);clip-path:inset(0 0 0 var(--x))}
+.horas b{position:absolute;bottom:clamp(12px,2.2vw,30px);left:clamp(14px,2.4vw,34px);font-weight:700;font-size:clamp(20px,2.3vw,34px);line-height:1.1;color:#eceee4;text-shadow:0 0 3px #000a,0 1px 10px #000}
+.horas b+b{left:auto;right:clamp(14px,2.4vw,34px)}
+.horas i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--papel)}
+.horas i::after{content:"";position:absolute;left:50%;top:50%;width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%);background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%2317261e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 20 13 30l10 10M37 20l10 10-10 10'/%3E%3C/svg%3E") center/60px}
+.horas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.horas:focus-within{outline:3px solid var(--lapis);outline-offset:3px}.horas:active{outline:none}
 /* pares */
 .par{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(26px,4.6vw,76px);align-items:center;padding:0 var(--lado) clamp(72px,12vh,140px)}
 .par img{width:100%;aspect-ratio:16/10;object-fit:cover}
@@ -121,7 +131,7 @@ footer p{max-width:88ch}
  .par{padding-left:0;padding-right:0}
  .par>div{padding:0 var(--lado)}
  .par img{aspect-ratio:4/3}
- .lampada img{aspect-ratio:4/3}
+ .lampada img,.horas img{aspect-ratio:4/3}
  .lampada button{left:35.9%}
  h1{font-size:clamp(76px,23.2vw,150px)}
 }
@@ -131,11 +141,11 @@ footer p{max-width:88ch}
 <body>
 
 <header class="capa">
-  <div class="fundo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/capa_pe.webp?v=2" width="1080" height="1920"><img src="img/capa.webp" width="1600" height="900" alt="" fetchpriority="high"></picture><video id="filme" muted loop playsinline preload="none" aria-hidden="true"></video><script>(() => { const v = document.getElementById('filme'); if (matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection && navigator.connection.saveData) return v.remove(); v.style.opacity = 0; v.style.transition = 'opacity .8s'; v.src = matchMedia('(max-aspect-ratio:4/5)').matches ? 'video/capa_pe.mp4' : 'video/capa.mp4'; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true }); v.play().catch(() => v.remove()); new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => 0) : v.pause()).observe(v); })();</script>
+  <div class="fundo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/capa_pe.webp?v=3" width="1080" height="1920"><img src="img/capa.webp?v=3" width="1600" height="900" alt="" fetchpriority="high"></picture><video id="filme" muted loop playsinline preload="none" aria-hidden="true"></video><script>(() => { const v = document.getElementById('filme'); if (matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection && navigator.connection.saveData) return v.remove(); v.style.opacity = 0; v.style.transition = 'opacity .8s'; v.src = matchMedia('(max-aspect-ratio:4/5)').matches ? 'video/capa_pe.mp4?v=3' : 'video/capa.mp4?v=3'; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true }); v.play().catch(() => v.remove()); new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => 0) : v.pause()).observe(v); })();</script>
 </div>
   <div class="frase">
     <h1>Mata Fechada</h1>
-    <p>Jogo de infiltração para Android. Uma missão só, de madrugada, dentro do Parque do Ingá, em Maringá.</p>
+    <p>Jogo de infiltração para Android. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá.</p>
     <div class="junto"><a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a><span>Grátis, 7,2 MB, funciona sem internet</span></div>
   </div>
 </header>
@@ -158,19 +168,29 @@ footer p{max-width:88ch}
 <g class="num"><text x="12.6" y="50.6" text-anchor="middle">1</text><text x="-15.4" y="33.4" text-anchor="middle">2</text><text x="-44" y="2.6" text-anchor="middle">3</text><text x="14.4" y="-57.6" text-anchor="middle">4</text><text x="-69.4" y="14.4" text-anchor="middle">5</text></g>
 <g id="eu" transform="translate(4.1 54.4)"><circle r="3.4"/><circle r="1.5"/></g></svg></div>
   <ol class="paradas">
-    <li><img src="img/pier.webp" srcset="img/pier_m.webp 820w, img/pier.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Pedalinhos em forma de cisne ao lado do píer coberto, à noite, com um vigia no deque" loading="lazy"><h3><b>1</b>Píer dos pedalinhos</h3><p>Você chega pelo lago, entre os cisnes. Um drone varre a água com um facho de luz e tem gente no deque.</p></li>
-    <li><img src="img/trilha.webp" srcset="img/trilha_m.webp 820w, img/trilha.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado agachado no mato, à beira da trilha de paralelepípedo, observa um vigia sob a luz do poste" loading="lazy"><h3><b>2</b>Trilha do lago</h3><p>O mato alto esconde. Folha seca e poça denunciam o passo, e cada poste aceso é um problema a resolver.</p></li>
-    <li><img src="img/praca.webp" srcset="img/praca_m.webp 820w, img/praca.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado agachado na praça molhada, com a locomotiva a vapor sob o telheiro ao fundo" loading="lazy"><h3><b>3</b>Praça da Maria Fumaça</h3><p>O gerador fica ao lado da locomotiva 608. Desligue, e a mata inteira escurece.</p></li>
-    <li><img src="img/jardim.webp" srcset="img/jardim_m.webp 820w, img/jardim.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado atrás de uma lanterna de pedra acesa, perto do gazebo vermelho do Jardim Japonês" loading="lazy"><h3><b>4</b>Jardim Japonês</h3><p>O decodificador roubado está no gazebo. Quando você põe a mão nele, chega reforço.</p></li>
-    <li><img src="img/portao.webp" srcset="img/portao_m.webp 820w, img/portao.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado diante do arco vermelho do Parque do Ingá, com os prédios de Maringá ao fundo" loading="lazy"><h3><b>5</b>Portal da Avenida São Paulo</h3><p>Com o parque em alerta, resta sair por onde todo mundo entra.</p></li>
+    <li><img src="img/pier.webp" srcset="img/pier_m.webp 820w, img/pier.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Pedalinhos em forma de cisne ao lado do píer coberto, com sol da manhã e vigias no deque" loading="lazy"><h3><b>1</b>Píer dos pedalinhos</h3><p>Você chega pelo lago, entre os cisnes. Um drone vigia a água e tem gente armada no deque.</p></li>
+    <li><img src="img/trilha.webp" srcset="img/trilha_m.webp 820w, img/trilha.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado agachado no mato, à beira da trilha de paralelepípedo, observa um vigia entre manchas de sol" loading="lazy"><h3><b>2</b>Trilha do lago</h3><p>O mato alto esconde. Folha seca e poça denunciam o passo, e cada mancha de sol no chão entrega quem passa por ela.</p></li>
+    <li><img src="img/praca.webp" srcset="img/praca_m.webp 820w, img/praca.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado agachado na praça de paralelepípedo, com a locomotiva a vapor sob o telheiro ao fundo" loading="lazy"><h3><b>3</b>Praça da Maria Fumaça</h3><p>O gerador fica ao lado da locomotiva 608. Desligue: de manhã o rádio deles emudece, de madrugada a mata inteira escurece.</p></li>
+    <li><img src="img/jardim.webp" srcset="img/jardim_m.webp 820w, img/jardim.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado atrás de uma lanterna de pedra com musgo, perto do gazebo vermelho do Jardim Japonês" loading="lazy"><h3><b>4</b>Jardim Japonês</h3><p>O decodificador roubado está no gazebo. Quando você põe a mão nele, chega reforço.</p></li>
+    <li><img src="img/portao.webp" srcset="img/portao_m.webp 820w, img/portao.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" width="1600" height="900" alt="Soldado diante do arco vermelho do Parque do Ingá, de manhã, com os prédios de Maringá ao fundo" loading="lazy"><h3><b>5</b>Portal da Avenida São Paulo</h3><p>Com o parque em alerta, resta sair por onde todo mundo entra.</p></li>
   </ol>
 </section>
 
+<section class="larga" aria-labelledby="t-horas">
+  <div class="topo"><h2 id="t-horas">De manhã ou de madrugada</h2><p>A rota é a mesma, o esconderijo não. Com sol, a sombra das copas protege. De madrugada, quem manda são as lâmpadas. Arraste para ver a gruta nas duas horas.</p></div>
+  <div class="horas" id="horas">
+    <img src="img/gruta_dia.webp" srcset="img/gruta_dia_m.webp 900w, img/gruta_dia.webp 1600w" sizes="100vw" width="1600" height="900" alt="Gruta de pedra com musgo no sol da manhã, com o soldado agachado na frente" loading="lazy">
+    <img src="img/gruta_noite.webp" srcset="img/gruta_noite_m.webp 900w, img/gruta_noite.webp 1600w" sizes="100vw" width="1600" height="900" alt="A mesma gruta de madrugada, iluminada por velas" loading="lazy">
+    <b>Manhã</b><b>Madrugada</b><i></i>
+    <input type="range" min="0" max="100" value="52" aria-label="Comparar manhã e madrugada">
+  </div>
+</section>
+
 <section class="noite larga" aria-labelledby="t-luz">
-  <div class="topo"><h2 id="t-luz">Quebre a lâmpada e suma</h2><p>A barra mostra quanta luz bate em você. Um tiro com silenciador apaga o poste, e o vigia passa sem ver ninguém. Tente: toque na lâmpada.</p></div>
+  <div class="topo"><h2 id="t-luz">Quebre a lâmpada e suma</h2><p>A barra mostra quanta luz bate em você. De madrugada, um tiro com silenciador apaga o poste, e o vigia passa sem ver ninguém. Tente: toque na lâmpada.</p></div>
   <div class="lampada" id="lampada">
-    <img src="img/luz_a.webp" width="1600" height="900" alt="Soldado parado na trilha, bem embaixo de um poste aceso">
-    <img src="img/luz_b.webp" width="1600" height="900" alt="" aria-hidden="true">
+    <img src="img/luz_a.webp" srcset="img/luz_a_m.webp 900w, img/luz_a.webp 1600w" sizes="100vw" width="1600" height="900" alt="Soldado parado na trilha, bem embaixo de um poste aceso">
+    <img src="img/luz_b.webp" srcset="img/luz_b_m.webp 900w, img/luz_b.webp 1600w" sizes="100vw" width="1600" height="900" alt="" aria-hidden="true">
     <div class="barra" aria-live="polite"><span>Exposto</span><i><u></u></i></div>
     <button type="button" aria-label="Atirar na lâmpada"></button>
   </div>
@@ -178,13 +198,13 @@ footer p{max-width:88ch}
 </section>
 
 <div class="papel">
-<section class="par"><img src="img/armas.webp" width="1600" height="1000" alt="Por cima do ombro do soldado, metralhadora apontada para dois vigias na praça" loading="lazy">
+<section class="par"><img src="img/armas.webp" srcset="img/armas_m.webp 900w, img/armas.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Por cima do ombro do soldado, metralhadora apontada para dois vigias na praça" loading="lazy">
   <div><h2>Quem cai larga a arma</h2><p>Pegue o fuzil ou a metralhadora do chão e atire em rajada. São armas sem silenciador: cada tiro atrai quem estiver a uns 40 metros.</p><p>A munição igual à sua entra sozinha quando você passa por cima.</p></div></section>
-<section class="par troca"><img src="img/soldado.webp" width="1600" height="1000" alt="Soldado com farda camuflada, colete, capacete com visão noturna e bandeira do Brasil no peito" loading="lazy">
+<section class="par troca"><img src="img/soldado.webp" srcset="img/soldado_m.webp 900w, img/soldado.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Soldado com farda camuflada, colete, capacete com visão noturna e bandeira do Brasil no peito" loading="lazy">
   <div><h2>Farda camuflada, peça por peça</h2><p>Capacete, colete, luvas, mochila e bandeira foram esculpidos para o jogo, e o tecido foi dobrado por simulação.</p></div></section>
-<section class="par"><img src="img/visao.webp" width="1600" height="1000" alt="Visão noturna mostrando três vigias em branco na praça da locomotiva" loading="lazy">
+<section class="par"><img src="img/visao.webp" srcset="img/visao_m.webp 900w, img/visao.webp 1440w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Visão noturna mostrando três vigias em branco na praça da locomotiva" loading="lazy">
   <div><h2>Veja antes de ser visto</h2><p>A visão noturna com sonar revela quem está atrás da parede. Marque os alvos, espere todos ficarem no alcance e execute de uma vez.</p></div></section>
-<section class="par troca"><img src="img/gruta.webp" width="1600" height="1000" alt="Soldado diante da gruta de Nossa Senhora Aparecida, iluminada por velas" loading="lazy">
+<section class="par troca"><img src="img/riacho.webp" srcset="img/riacho_m.webp 900w, img/riacho.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Soldado na passarela de madeira sobre um riacho com pedras de musgo e taboas, com o lago ao fundo" loading="lazy">
   <div><h2>Cinco dossiês contam o parque</h2><p>Fora da rota há papéis com fatos reais: por que o lago é artificial, como a locomotiva atravessou a cidade, desde quando existe a gruta.</p></div></section>
 </div>
 
@@ -192,6 +212,7 @@ footer p{max-width:88ch}
   <h2 id="t-ficha">O que vem no jogo</h2>
   <dl>
     <div><dt>Missão</dt><dd>Uma, com quatro objetivos, treze vigias, um drone e pontos de controle</dd></div>
+    <div><dt>Horário</dt><dd>Manhã de sol ou madrugada depois da chuva</dd></div>
     <div><dt>Dificuldade</dt><dd>Recruta, Operador ou Realista</dd></div>
     <div><dt>Controles</dt><dd>Toque na tela ou controle Bluetooth</dd></div>
     <div><dt>Gráficos</dt><dd>Quatro qualidades, com sombra suave, névoa, reflexo no lago e cor de cinema que você liga e desliga</dd></div>
@@ -203,7 +224,7 @@ footer p{max-width:88ch}
 <section class="instalar" id="baixar" aria-labelledby="t-inst">
   <div><img class="icone" src="img/icone.png" width="264" height="264" alt="Ícone do Mata Fechada"><h2 id="t-inst">Instale no seu celular</h2>
     <a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a>
-    <small>Versão 1.0, 7,2 MB, para Android 9 ou mais novo.<br>SHA-256: 2a83cfe36b9e762198ad4ffde51143550239ad846bd12a769a3fa694fd0d5de0</small></div>
+    <small>Versão 1.1, 7,2 MB, para Android 9 ou mais novo.<br>SHA-256: 6310875bea75d424d868722f2ad10aac4b175cd50a0eedfb37ce512bce2934d6</small></div>
   <ol>
     <li>Baixe o arquivo pelo navegador do celular.</li>
     <li>Abra <b>MataFechada.apk</b> nos downloads. Se o Android perguntar, permita instalar apps desta fonte.</li>
@@ -220,6 +241,9 @@ footer p{max-width:88ch}
 </footer>
 
 <script>
+// manhã e madrugada: a divisa acompanha o dedo, o mouse ou as setas do teclado
+(() => { const c = document.getElementById('horas'), r = c.querySelector('input'), poe = v => { r.value = v = Math.max(0, Math.min(100, v)); c.style.setProperty('--x', v + '%'); }; let on = false; const q = e => { const b = c.getBoundingClientRect(); poe((e.clientX - b.left) / b.width * 100); };
+  r.addEventListener('input', () => poe(+r.value)); c.addEventListener('pointerdown', e => { on = true; c.setPointerCapture(e.pointerId); q(e); }); c.addEventListener('pointermove', e => on && q(e)); for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { on = false; }); })();
 // lâmpada: acende e apaga a mesma cena
 (() => { const c = document.getElementById('lampada'), b = c.querySelector('button'), t = c.querySelector('.barra span'), d = document.getElementById('dizer');
   b.addEventListener('click', () => { const e = c.classList.toggle('escura'); t.textContent = e ? 'Oculto' : 'Exposto'; b.setAttribute('aria-label', e ? 'Acender de novo' : 'Atirar na lâmpada'); d.textContent = e ? 'Agora ele teria que tropeçar em você. Toque de novo para acender.' : ''; }); })();
