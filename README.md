@@ -1,9 +1,13 @@
-# Mata Fechada: vitrine
+<p align="center"><a href="https://drsdionatas.github.io/MataFechada-vitrine/"><img src="img/capa.webp" alt="Mata Fechada: soldado agachado no píer dos pedalinhos do Parque do Ingá, à noite" width="820"></a></p>
 
-Página de apresentação e download do **Mata Fechada**, jogo de infiltração para Android que se passa de madrugada no Parque do Ingá, em Maringá.
+# Mata Fechada
 
-- Site: https://drsdionatas.github.io/MataFechada-vitrine/
-- APK mais recente: https://drsdionatas.github.io/MataFechada-vitrine/download/MataFechada.apk
+Jogo 3D de infiltração para Android. Uma missão só, de madrugada, dentro do Parque do Ingá, em Maringá.
+
+- **Site:** https://drsdionatas.github.io/MataFechada-vitrine/
+- **APK mais recente:** https://drsdionatas.github.io/MataFechada-vitrine/download/MataFechada.apk
+
+Android 9 ou mais novo. Funciona sem internet e não pede nenhuma permissão.
 
 O código do jogo fica em um repositório privado; aqui ficam só o site e o APK.
 
