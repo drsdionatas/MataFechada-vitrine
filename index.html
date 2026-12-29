@@ -131,7 +131,8 @@ footer p{max-width:88ch}
 <body>
 
 <header class="capa">
-  <div class="fundo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/capa_pe.webp" width="1080" height="1920"><img src="img/capa.webp" width="1600" height="900" alt="" fetchpriority="high"></picture></div>
+  <div class="fundo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/capa_pe.webp" width="1080" height="1920"><img src="img/capa.webp" width="1600" height="900" alt="" fetchpriority="high"></picture><video id="filme" muted loop playsinline preload="none" aria-hidden="true"></video><script>(() => { const v = document.getElementById('filme'); if (matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection && navigator.connection.saveData) return v.remove(); v.style.opacity = 0; v.style.transition = 'opacity .8s'; v.src = matchMedia('(max-aspect-ratio:4/5)').matches ? 'video/capa_pe.mp4' : 'video/capa.mp4'; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true }); v.play().catch(() => v.remove()); new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => 0) : v.pause()).observe(v); })();</script>
+</div>
   <div class="frase">
     <h1>Mata Fechada</h1>
     <p>Jogo de infiltração para Android. Uma missão só, de madrugada, dentro do Parque do Ingá, em Maringá.</p>
