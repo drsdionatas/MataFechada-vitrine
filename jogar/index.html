@@ -12,35 +12,35 @@
 <link rel="manifest" href="jogo.webmanifest"><link rel="icon" type="image/png" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a1016">
-<link rel="preload" as="font" type="font/woff" href="j/e67e849a/fontes/SairaStencilOne-Regular.woff" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="j/e67e849a/fontes/SairaCondensed-SemiBold.ttf" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="j/e67e849a/fontes/SairaCondensed-Medium.ttf" crossorigin>
-<link rel="preload" as="font" type="font/ttf" href="j/e67e849a/fontes/SairaCondensed-Bold.ttf" crossorigin>
-<link rel="stylesheet" href="j/e67e849a/css/fontes.css"><link rel="stylesheet" href="j/e67e849a/css/jogo.css">
-<link rel="modulepreload" href="j/e67e849a/js/audio.js">
-<link rel="modulepreload" href="j/e67e849a/js/characters.js">
-<link rel="modulepreload" href="j/e67e849a/js/cobertura.js">
-<link rel="modulepreload" href="j/e67e849a/js/data.js">
-<link rel="modulepreload" href="j/e67e849a/js/fluido.js">
-<link rel="modulepreload" href="j/e67e849a/js/game.js">
-<link rel="modulepreload" href="j/e67e849a/js/gear.js">
-<link rel="modulepreload" href="j/e67e849a/js/gl.js">
-<link rel="modulepreload" href="j/e67e849a/js/input.js">
-<link rel="modulepreload" href="j/e67e849a/js/landmarks.js">
-<link rel="modulepreload" href="j/e67e849a/js/layout.js">
-<link rel="modulepreload" href="j/e67e849a/js/main.js">
-<link rel="modulepreload" href="j/e67e849a/js/math.js">
-<link rel="modulepreload" href="j/e67e849a/js/mesh.js">
-<link rel="modulepreload" href="j/e67e849a/js/mesh_santa.js">
-<link rel="modulepreload" href="j/e67e849a/js/objetos.js">
-<link rel="modulepreload" href="j/e67e849a/js/passos.js">
-<link rel="modulepreload" href="j/e67e849a/js/render.js">
-<link rel="modulepreload" href="j/e67e849a/js/scene.js">
-<link rel="modulepreload" href="j/e67e849a/js/shaders.js">
-<link rel="modulepreload" href="j/e67e849a/js/textures.js">
-<link rel="modulepreload" href="j/e67e849a/js/trees.js">
-<link rel="modulepreload" href="j/e67e849a/js/ui.js">
-<link rel="modulepreload" href="j/e67e849a/js/vigias.js">
+<link rel="preload" as="font" type="font/woff" href="j/026dd013/fontes/SairaStencilOne-Regular.woff" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="j/026dd013/fontes/SairaCondensed-SemiBold.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="j/026dd013/fontes/SairaCondensed-Medium.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="j/026dd013/fontes/SairaCondensed-Bold.ttf" crossorigin>
+<link rel="stylesheet" href="j/026dd013/css/fontes.css"><link rel="stylesheet" href="j/026dd013/css/jogo.css">
+<link rel="modulepreload" href="j/026dd013/js/audio.js">
+<link rel="modulepreload" href="j/026dd013/js/characters.js">
+<link rel="modulepreload" href="j/026dd013/js/cobertura.js">
+<link rel="modulepreload" href="j/026dd013/js/data.js">
+<link rel="modulepreload" href="j/026dd013/js/fluido.js">
+<link rel="modulepreload" href="j/026dd013/js/game.js">
+<link rel="modulepreload" href="j/026dd013/js/gear.js">
+<link rel="modulepreload" href="j/026dd013/js/gl.js">
+<link rel="modulepreload" href="j/026dd013/js/input.js">
+<link rel="modulepreload" href="j/026dd013/js/landmarks.js">
+<link rel="modulepreload" href="j/026dd013/js/layout.js">
+<link rel="modulepreload" href="j/026dd013/js/main.js">
+<link rel="modulepreload" href="j/026dd013/js/math.js">
+<link rel="modulepreload" href="j/026dd013/js/mesh.js">
+<link rel="modulepreload" href="j/026dd013/js/mesh_santa.js">
+<link rel="modulepreload" href="j/026dd013/js/objetos.js">
+<link rel="modulepreload" href="j/026dd013/js/passos.js">
+<link rel="modulepreload" href="j/026dd013/js/render.js">
+<link rel="modulepreload" href="j/026dd013/js/scene.js">
+<link rel="modulepreload" href="j/026dd013/js/shaders.js">
+<link rel="modulepreload" href="j/026dd013/js/textures.js">
+<link rel="modulepreload" href="j/026dd013/js/trees.js">
+<link rel="modulepreload" href="j/026dd013/js/ui.js">
+<link rel="modulepreload" href="j/026dd013/js/vigias.js">
 </head>
 <body class="carregando">
 <canvas id="cena" tabindex="0" aria-label="Cena 3D do jogo"></canvas>
@@ -48,7 +48,7 @@
 <picture id="poster"></picture>
 <script>
 // página própria do jogo: onde moram os arquivos desta versão, a foto que segura a tela e a descida dos arquivos pesados
-self.BASE = 'j/e67e849a/'; self.WEB = { versao: '2.1' };
+self.BASE = 'j/026dd013/'; self.WEB = { versao: '2.1' };
 { let h = 'manha'; try { h = JSON.parse(localStorage.getItem('mata-fechada-1') || '{}').hora || h; } catch (e) { /* sem armazenamento */ } h = new URLSearchParams(location.search).get('hora') || h; document.body.dataset.hora = h; document.getElementById('poster').innerHTML = `<source media="(orientation:portrait)" srcset="foto-${h}-pe.webp"><img alt="" fetchpriority="high" src="foto-${h}.webp">`; document.body.classList.remove('carregando'); if (matchMedia('(hover:none) and (pointer:coarse)').matches || navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900) document.body.classList.add('touch'); }
 { const F = [["js/mesh_inimigos.js",3264723],["js/mesh_soldado.js",2500240],["img/soldado_n.webp",1117342],["img/vigia_n.webp",727754],["img/pesado_n.webp",666682],["img/soldado_m.webp",435306],["img/soldado_c.webp",300468],["img/pesado_m.webp",246254],["img/vigia_m.webp",230572],["img/vigia_c.webp",82824],["img/vigia2_c.webp",69348],["img/pesado_c.webp",57254]], d = self.WEB.baixa = { total: F.reduce((s, f) => s + f[1], 0), lido: 0, fim: false };
   const pega = async ([f, n]) => { for (let v = 0; v < 3; v++) { let k = 0; try { const r = await fetch(self.BASE + f); if (!r.ok) throw new Error(r.status); const l = r.body.getReader(); for (;;) { const p = await l.read(); if (p.done) return; k += p.value.length; d.lido += p.value.length; } } catch (e) { d.lido -= k; await new Promise(r => setTimeout(r, 700 * (v + 1))); } } };
@@ -108,6 +108,6 @@ addEventListener('mf-pronto', () => { if ('serviceWorker' in navigator) navigato
 <div id="fade"></div>
 <script>document.querySelector(".tit p").textContent = ({"manha": "Manhã de sol no Parque do Ingá, Maringá. Entre sem ser visto, recupere o decodificador e saia. Sem armas: só silêncio, sombra e paciência.", "madrugada": "Madrugada no Parque do Ingá, Maringá. Entre sem ser visto, recupere o decodificador e saia. Sem armas: só silêncio, sombra e paciência."})[document.body.dataset.hora] || document.querySelector(".tit p").textContent;</script>
 <noscript><p style="position:fixed;inset:auto 20px 20px">O jogo precisa do JavaScript ligado no navegador.</p></noscript>
-<script type="module" src="j/e67e849a/js/main.js" onerror="naoVeio()"></script>
+<script type="module" src="j/026dd013/js/main.js" onerror="naoVeio()"></script>
 </body>
 </html>
