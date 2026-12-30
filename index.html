@@ -10,7 +10,7 @@
 <meta property="og:title" content="Mata Fechada">
 <meta property="og:description" content="Infiltração sem armas e sem violência dentro do Parque do Ingá, em Maringá. Jogo grátis para Android.">
 <meta property="og:url" content="https://drsdionatas.github.io/MataFechada-vitrine/">
-<meta property="og:image" content="https://drsdionatas.github.io/MataFechada-vitrine/img/og.jpg?v=5">
+<meta property="og:image" content="https://drsdionatas.github.io/MataFechada-vitrine/img/og.jpg?v=6">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1016">
 <link rel="icon" href="img/icone.png">
@@ -65,6 +65,7 @@ h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-sp
 
 /* cenas largas */
 .noite{background:var(--noite);color:#e4e8df}
+.noite+.noite{padding-top:0}
 .larga{padding:clamp(72px,12vh,140px) var(--lado)}
 .larga .topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px clamp(28px,5vw,84px);align-items:end;margin-bottom:clamp(28px,5vh,54px)}
 .lampada{position:relative;overflow:hidden;background:#05080b}
@@ -83,6 +84,19 @@ h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-sp
 .lampada button:focus-visible{outline-color:var(--luz)}
 .dizer{margin-top:14px;color:#4c5b52;min-height:1.5em}
 .noite .dizer{color:#aab3ad}
+
+/* óculos: quatro momentos da mesma cena */
+.oculos{position:relative;overflow:hidden;background:#05080b}
+.oculos img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.oculos img+img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .14s linear}
+.oculos[data-q="1"] img:nth-of-type(2),.oculos[data-q="2"] img:nth-of-type(3),.oculos[data-q="3"] img:nth-of-type(3){opacity:1}
+.oculos img:nth-of-type(4){opacity:1;clip-path:inset(0 0 100% 0);transition:clip-path .26s ease-in}
+.oculos[data-q="3"] img:nth-of-type(4){clip-path:inset(0)}
+.oculos button{position:absolute;right:clamp(12px,2.4vw,34px);bottom:clamp(12px,2.2vw,30px);display:flex;align-items:center;gap:11px;padding:12px 20px 12px 15px;border:0;border-radius:14px;background:rgba(9,15,20,.74);box-shadow:inset 0 0 0 1.5px rgba(236,238,228,.38);color:#eceee4;font:600 clamp(18px,1.4vw,21px)/1 var(--ar);cursor:pointer}
+.oculos button:hover{box-shadow:inset 0 0 0 1.5px var(--luz)}
+.oculos button[aria-pressed=true]{background:#8ff0a4;color:#0b1a10;box-shadow:none}
+.oculos button:focus-visible{outline-color:var(--luz)}
+.oculos svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* três posturas na mesma cena */
 .post{position:relative}
@@ -121,6 +135,15 @@ h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-sp
 .par.troca>:first-child{order:2}
 .papel .par:first-child{padding-top:clamp(72px,12vh,140px)}
 
+/* fotos de perto */
+.perto{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(22px,2.6vw,44px);padding:0 var(--lado) clamp(72px,12vh,140px)}
+.perto h2{grid-column:1/-1;font-size:clamp(32px,3.9vw,52px)}
+.perto figure{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.perto figure:first-of-type{grid-row:2/4}
+.perto img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
+.perto figure:first-of-type img{aspect-ratio:auto}
+.perto figcaption{max-width:44ch;text-wrap:pretty}
+
 /* ficha e instalação */
 .ficha{padding:clamp(72px,12vh,140px) var(--lado);background:var(--mata);color:#eef1e6}
 .ficha dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px clamp(28px,4vw,60px);margin-top:clamp(30px,5vh,54px)}
@@ -151,23 +174,31 @@ footer p{max-width:88ch}
  .par>div{padding:0 var(--lado)}
  .par img{aspect-ratio:4/3}
  .lampada img,.horas img,.post img{aspect-ratio:4/3}
+ .oculos img{aspect-ratio:3/2;object-position:60% 50%}
+ .oculos button{position:static;margin:14px var(--lado) 0}
+ .oculos{background:none}
+ .oculos img+img{height:auto}
+ .perto{grid-template-columns:minmax(0,1fr);gap:34px;padding-left:0;padding-right:0}
+ .perto h2,.perto figcaption{padding:0 var(--lado)}
+ .perto figure:first-of-type{grid-row:auto}
+ .perto img,.perto figure:first-of-type img{aspect-ratio:4/3;height:auto}
  .post .tres{position:static;margin:14px var(--lado) 0;background:var(--noite)}
  .post .tres button{flex:1;width:auto;padding:13px 0 14px;font-size:18px}
  .lampada button{left:35.9%}
  h1{font-size:clamp(76px,23.2vw,150px)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra u{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra u,.oculos img+img{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="capa">
-  <div class="fundo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/capa_pe.webp?v=5" width="1080" height="1920"><img src="img/capa.webp?v=5" width="1600" height="900" alt="" fetchpriority="high"></picture><video id="filme" muted loop playsinline preload="none" aria-hidden="true"></video><script>(() => { const v = document.getElementById('filme'); if (matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection && navigator.connection.saveData) return v.remove(); v.style.opacity = 0; v.style.transition = 'opacity .8s'; v.src = matchMedia('(max-aspect-ratio:4/5)').matches ? 'video/capa_pe.mp4?v=5' : 'video/capa.mp4?v=5'; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true }); v.play().catch(() => v.remove()); new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => 0) : v.pause()).observe(v); })();</script>
+  <div class="fundo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/capa_pe.webp?v=6" width="1080" height="1920"><img src="img/capa.webp?v=6" width="1600" height="900" alt="" fetchpriority="high"></picture><video id="filme" muted loop playsinline preload="none" aria-hidden="true"></video><script>(() => { const v = document.getElementById('filme'); if (matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection && navigator.connection.saveData) return v.remove(); v.style.opacity = 0; v.style.transition = 'opacity .8s'; v.src = matchMedia('(max-aspect-ratio:4/5)').matches ? 'video/capa_pe.mp4?v=6' : 'video/capa.mp4?v=6'; v.addEventListener('playing', () => { v.style.opacity = 1; }, { once: true }); v.play().catch(() => v.remove()); new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => 0) : v.pause()).observe(v); })();</script>
 </div>
   <div class="frase">
     <h1>Mata Fechada</h1>
     <p>Jogo de infiltração para Android, sem armas e sem violência. Uma missão só, dentro do Parque do Ingá, em Maringá.</p>
-    <div class="junto"><a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a><span>Grátis, 7,2 MB, funciona sem internet</span></div>
+    <div class="junto"><a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a><span>Grátis, 7,3 MB, funciona sem internet</span></div>
   </div>
 </header>
 
@@ -232,15 +263,31 @@ footer p{max-width:88ch}
   <p class="dizer" id="dizer"></p>
 </section>
 
+<section class="noite larga" aria-labelledby="t-ver">
+  <div class="topo"><h2 id="t-ver">Veja antes de ser visto</h2><p>Ele puxa o óculos do capacete até o olho, e a imagem só muda quando o óculos encaixa. Aí o sonar mostra quem está no escuro ou atrás da parede.</p></div>
+  <div class="oculos" id="oculos" data-q="0">
+    <img src="img/oculos_a.webp" srcset="img/oculos_a_m.webp 900w, img/oculos_a.webp 1600w" sizes="100vw" width="1600" height="900" alt="Soldado de perfil à beira do lago, de madrugada, com o óculos de visão noturna levantado no capacete" loading="lazy">
+    <img src="img/oculos_b.webp" srcset="img/oculos_b_m.webp 900w, img/oculos_b.webp 1600w" sizes="100vw" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
+    <img src="img/oculos_c.webp" srcset="img/oculos_c_m.webp 900w, img/oculos_c.webp 1600w" sizes="100vw" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
+    <img src="img/oculos_d.webp" srcset="img/oculos_d_m.webp 900w, img/oculos_d.webp 1600w" sizes="100vw" width="1600" height="900" alt="" aria-hidden="true" loading="lazy">
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5h9v7h-9zM12.5 11.8L20 10v8l-7.5-1.8M8 10.5V7l4-3.5h3"/></svg><span>Ligar a visão</span></button>
+  </div>
+  <p class="dizer">Marque um vigia e acompanhe a ronda dele até a hora certa de passar.</p>
+</section>
+
 <div class="papel">
 <section class="par"><img src="img/esconde.webp" srcset="img/esconde_m.webp 900w, img/esconde.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Soldado encostado atrás de uma caixa de madeira enquanto um vigia passa pela trilha" loading="lazy">
   <div><h2>Um toque e você está escondido</h2><p>Olhe para uma caixa, um muro ou um tronco e a marca verde aparece. Toque em Esconder: ele corre abaixado até lá, sem fazer barulho, e encosta.</p><p>De um esconderijo dá para ir direto ao próximo.</p></div></section>
 <section class="par troca"><img src="img/corre.webp" srcset="img/corre_m.webp 900w, img/corre.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Soldado correndo pela trilha de manhã, com um vigia correndo atrás dele" loading="lazy">
   <div><h2>Viram você? Corra</h2><p>O vigia grita e vem atrás. Suma da vista dele, esconda-se e espere. Se ele te alcançar, você volta ao último ponto de controle.</p><p>Ninguém usa arma e ninguém se machuca.</p></div></section>
 <section class="par"><img src="img/soldado.webp" srcset="img/soldado_m.webp 900w, img/soldado.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Soldado com farda camuflada, colete, capacete com visão noturna e bandeira do Brasil no peito" loading="lazy">
-  <div><h2>Farda camuflada, peça por peça</h2><p>Capacete, colete, luvas, mochila e bandeira foram esculpidos para o jogo, e o tecido foi dobrado por simulação.</p></div></section>
-<section class="par troca"><img src="img/visao.webp" srcset="img/visao_m.webp 900w, img/visao.webp 1440w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Visão noturna mostrando três vigias em branco na praça da locomotiva" loading="lazy">
-  <div><h2>Veja antes de ser visto</h2><p>A visão com sonar revela quem está atrás da parede. Marque um vigia e acompanhe a ronda dele até a hora certa de passar.</p></div></section>
+  <div><h2>Farda camuflada, peça por peça</h2><p>Capacete, colete, luvas, mochila e bandeira foram esculpidos para o jogo, e o tecido foi dobrado por simulação.</p><p>O corpo tem peso: ele inclina na partida, planta o pé na curva, e a mochila chega um instante depois.</p></div></section>
+<section class="perto" aria-labelledby="t-perto">
+  <h2 id="t-perto">Pode chegar perto</h2>
+  <figure><img src="img/agua.webp" srcset="img/agua_m.webp 900w, img/agua.webp 1600w" sizes="(max-width:820px) 100vw, 58vw" width="1600" height="900" alt="Pedalinho de cisne ao lado do cais flutuante, com ondas curtas e o reflexo da mata no lago" loading="lazy"><figcaption>O vento enruga o lago por trechos, o pedalinho balança e a mata se desmancha no reflexo.</figcaption></figure>
+  <figure><img src="img/caixas.webp" srcset="img/caixas_m.webp 900w, img/caixas.webp 1600w" sizes="(max-width:820px) 100vw, 36vw" width="1600" height="1000" alt="Duas caixas verdes de equipamento com nervura, trinco e etiqueta, na frente da locomotiva" loading="lazy"><figcaption>Nervura, trinco e etiqueta em cada caixa.</figcaption></figure>
+  <figure><img src="img/bota.webp" srcset="img/bota_m.webp 900w, img/bota.webp 1600w" sizes="(max-width:820px) 100vw, 36vw" width="1600" height="1000" alt="Bota de couro marrom na grama, com a barra da calça suja de barro" loading="lazy"><figcaption>Bota ralada, costura e barro na barra da calça.</figcaption></figure>
+</section>
 <section class="par"><img src="img/riacho.webp" srcset="img/riacho_m.webp 900w, img/riacho.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" width="1600" height="1000" alt="Soldado na passarela de madeira sobre um riacho com pedras de musgo e taboas, com o lago ao fundo" loading="lazy">
   <div><h2>Cinco dossiês contam o parque</h2><p>Fora da rota há papéis com fatos reais: por que o lago é artificial, como a locomotiva atravessou a cidade, desde quando existe a gruta.</p></div></section>
 </div>
@@ -261,7 +308,7 @@ footer p{max-width:88ch}
 <section class="instalar" id="baixar" aria-labelledby="t-inst">
   <div><img class="icone" src="img/icone.png" width="264" height="264" alt="Ícone do Mata Fechada"><h2 id="t-inst">Instale no seu celular</h2>
     <a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a>
-    <small>Versão 2.0, 7,2 MB, para Android 9 ou mais novo.<br>SHA-256: 2e5915f529c47418b8c189fe2d8ce7459fda0af0df4e3582da07c2c91574d264</small></div>
+    <small>Versão 2.1, 7,3 MB, para Android 9 ou mais novo.<br>SHA-256: e762a77238e593346b9389b8fe7b18c801bd755aa68f3b8ab324b4c4e69d8aae</small></div>
   <ol>
     <li>Baixe o arquivo pelo navegador do celular.</li>
     <li>Abra <b>MataFechada.apk</b> nos downloads. Se o Android perguntar, permita instalar apps desta fonte.</li>
@@ -284,6 +331,10 @@ footer p{max-width:88ch}
 // lâmpada: acende e apaga a mesma cena
 (() => { const c = document.getElementById('lampada'), b = c.querySelector('button'), t = c.querySelector('.barra span'), d = document.getElementById('dizer');
   b.addEventListener('click', () => { const e = c.classList.toggle('escura'); t.textContent = e ? 'Escondido' : 'À vista'; b.setAttribute('aria-label', e ? 'Acender de novo' : 'Apagar a lâmpada'); d.textContent = e ? 'Agora ele teria que tropeçar em você. Toque de novo para acender.' : ''; }); })();
+// óculos: a mão puxa, encaixa no olho e só então a imagem muda
+(() => { const c = document.getElementById('oculos'), b = c.querySelector('button'), t = b.querySelector('span'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches; let v = false, vez = 0;
+  b.addEventListener('click', () => { v = !v; const n = ++vez; b.setAttribute('aria-pressed', v); t.textContent = v ? 'Desligar a visão' : 'Ligar a visão'; if (calmo) { c.dataset.q = v ? 3 : 0; return; }
+    for (const [q, ms] of v ? [[1, 0], [2, 400], [3, 640]] : [[2, 0], [1, 360], [0, 680]]) setTimeout(() => { if (n === vez) c.dataset.q = q; }, ms); }); })();
 // posturas: a mesma cena com o soldado em pé, agachado ou deitado
 (() => { const c = document.getElementById('post'), B = [...c.querySelectorAll('button')], t = c.querySelector('.barra span'), T = ['Te notam a 17 m', 'Te notam a 11 m', 'Te notam a 6 m'], poe = i => { c.dataset.p = i; t.textContent = T[i]; B.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); };
   B.forEach((b, i) => { b.addEventListener('click', () => poe(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + 3) % 3; poe(n); B[n].focus(); }); }); })();
