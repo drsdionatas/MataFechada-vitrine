@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mata Fechada: infiltração no Parque do Ingá</title>
-<meta name="description" content="Jogo 3D de infiltração para Android, sem armas e sem violência. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá. Grátis e sem internet.">
+<meta name="description" content="Jogo 3D de infiltração sem armas e sem violência, para jogar no navegador ou no Android. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá. Grátis.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Mata Fechada">
-<meta property="og:description" content="Infiltração sem armas e sem violência dentro do Parque do Ingá, em Maringá. Jogo grátis para Android.">
+<meta property="og:description" content="Infiltração sem armas e sem violência dentro do Parque do Ingá, em Maringá. Jogo grátis, no navegador ou no Android.">
 <meta property="og:url" content="https://drsdionatas.github.io/MataFechada-vitrine/">
 <meta property="og:image" content="https://drsdionatas.github.io/MataFechada-vitrine/img/og.jpg?v=6">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,6 +33,8 @@ p{max-width:56ch;text-wrap:pretty}
 .baixar{display:inline-block;background:var(--lapis);color:#fff;font-weight:700;font-size:21px;line-height:1.1;text-decoration:none;padding:17px 26px 18px;border-radius:3px}
 .baixar:hover{background:#a42610}
 .baixar:active{transform:translateY(1px)}
+.outro{background:rgba(9,15,20,.55);box-shadow:inset 0 0 0 1.5px rgba(236,238,228,.5)}
+.outro:hover{background:rgba(9,15,20,.55);box-shadow:inset 0 0 0 1.5px var(--luz)}
 
 /* capa */
 .capa{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--noite);color:#eceee4;overflow:hidden}
@@ -144,12 +146,29 @@ h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-sp
 .perto figure:first-of-type img{aspect-ratio:auto}
 .perto figcaption{max-width:44ch;text-wrap:pretty}
 
+/* onde jogar */
+.navegador{padding:clamp(72px,12vh,140px) var(--lado) clamp(40px,6vh,70px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(28px,5vw,84px);align-items:center}
+.navegador p{margin-top:18px;max-width:42ch;text-wrap:pretty}
+.navegador .baixar{margin:28px 0 12px}
+.navegador small{display:block;font-size:16px;color:#4c5b52;max-width:44ch}
+.teclado{width:100%;height:auto;overflow:visible}
+.teclado .k rect,.teclado .k path{fill:#f4f6ec;stroke:var(--tinta);stroke-width:2}
+.teclado .n rect{fill:none;stroke:rgba(23,38,30,.24)}
+.teclado .w rect{fill:var(--mata);stroke:var(--mata)}
+.teclado .l{font:700 24px/1 var(--ar);fill:var(--tinta)}
+.teclado .l.m{font-size:20px}
+.teclado .w .l{fill:#eef1e6}
+.teclado .a{font:600 16.5px/1 var(--ar);letter-spacing:-.01em;fill:#3c4a42}
+.teclado .mouse .d{fill:#8fd6ea}
+.teclado .mao text{font:400 27px/1 var(--mao);fill:var(--lapis)}
+.teclado .mao path{fill:none;stroke:var(--lapis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
 /* ficha e instalação */
 .ficha{padding:clamp(72px,12vh,140px) var(--lado);background:var(--mata);color:#eef1e6}
 .ficha dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px clamp(28px,4vw,60px);margin-top:clamp(30px,5vh,54px)}
 .ficha dt{font-weight:700;font-size:22px}
 .ficha dd{color:#d3decf}
-.instalar{padding:clamp(72px,12vh,140px) var(--lado);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(28px,5vw,84px)}
+.instalar{padding:clamp(40px,6vh,70px) var(--lado) clamp(72px,12vh,140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(28px,5vw,84px)}
 .instalar .icone{width:132px;border-radius:30px;margin-bottom:26px}
 .instalar .baixar{margin:26px 0 12px}
 .instalar ol{list-style:none;counter-reset:p;display:grid;gap:22px;align-content:start}
@@ -159,6 +178,7 @@ h1{font:400 clamp(72px,14.6vw,214px)/.82 "Saira Stencil One",var(--ar);letter-sp
 footer{background:var(--noite);color:#aab3ad;font-size:16px;padding:44px var(--lado) max(44px,env(safe-area-inset-bottom));display:grid;gap:12px}
 footer p{max-width:88ch}
 
+@media (max-width:600px){.teclado{display:none}}
 @media (max-width:820px){
  .rota{display:block;padding:0}
  .rota header{padding:72px var(--lado) 26px}
@@ -166,7 +186,9 @@ footer p{max-width:88ch}
  .mapa svg{width:100%;height:100%;max-height:none}
  .paradas{padding:26px 0 84px;gap:60px}
  .paradas h3,.paradas p{padding:0 var(--lado)}
- .larga .topo,.par,.par.troca,.instalar{grid-template-columns:minmax(0,1fr)}
+ .larga .topo,.par,.par.troca,.instalar,.navegador{grid-template-columns:minmax(0,1fr)}
+ .capa .junto .baixar{flex:1 1 100%;text-align:center}
+ .teclado{max-width:620px}
  .par.troca>:first-child{order:0}
  .larga{padding-left:0;padding-right:0}
  .larga .topo,.dizer{padding:0 var(--lado)}
@@ -197,8 +219,8 @@ footer p{max-width:88ch}
 </div>
   <div class="frase">
     <h1>Mata Fechada</h1>
-    <p>Jogo de infiltração para Android, sem armas e sem violência. Uma missão só, dentro do Parque do Ingá, em Maringá.</p>
-    <div class="junto"><a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a><span>Grátis, 7,3 MB, funciona sem internet</span></div>
+    <p>Jogo de infiltração sem armas e sem violência. Uma missão só, dentro do Parque do Ingá, em Maringá.</p>
+    <div class="junto"><a class="baixar" href="jogar/">Jogar no navegador</a><a class="baixar outro" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a><span>Grátis e sem cadastro, no computador ou no celular</span></div>
   </div>
 </header>
 
@@ -298,15 +320,26 @@ footer p{max-width:88ch}
     <div><dt>Missão</dt><dd>Uma, com quatro objetivos, até treze vigias, um drone e pontos de controle</dd></div>
     <div><dt>Horário</dt><dd>Manhã de sol ou madrugada depois da chuva</dd></div>
     <div><dt>Dificuldade</dt><dd>Fácil, Normal ou Difícil</dd></div>
-    <div><dt>Controles</dt><dd>Toque na tela ou controle Bluetooth</dd></div>
+    <div><dt>Controles</dt><dd>Teclado e mouse, toque na tela ou controle de videogame</dd></div>
     <div><dt>Gráficos</dt><dd>Quatro qualidades, com sombra suave, névoa, reflexo no lago e cor de cinema que você liga e desliga</dd></div>
     <div><dt>Violência</dt><dd>Nenhuma. Ninguém usa arma e ninguém se machuca</dd></div>
     <div><dt>Permissões</dt><dd>Nenhuma. O app não usa internet, câmera nem localização</dd></div>
+    <div><dt>Onde roda</dt><dd>Navegador atualizado no computador ou no celular, e app para Android 9 ou mais novo</dd></div>
+    <div><dt>Idioma</dt><dd>Português, com legenda em todas as falas</dd></div>
   </dl>
 </section>
 
+<section class="navegador" id="jogar" aria-labelledby="t-nav">
+  <div><h2 id="t-nav">Jogue no navegador</h2>
+    <p>Abre direto, sem instalar e sem cadastro. Na primeira vez baixa uns 7 MB; depois abre até sem internet.</p>
+    <p>No celular, deite a tela e jogue com os dedos. No computador, o jogo usa teclado e mouse ou um controle de videogame.</p>
+    <a class="baixar" href="jogar/">Jogar no navegador</a>
+    <small>Precisa de um navegador atualizado, como Chrome ou Edge, com a aceleração de vídeo ligada.</small></div>
+  <svg class="teclado" viewBox="0 0 716 370" role="img" aria-label="Mapa de teclas: W, A, S e D andam, Shift corre, C agacha, X deita, Q esconde, E age, T marca um vigia, H lança a isca, Z assobia, V liga a visão noturna e Espaço pula. O mouse olha em volta, o botão direito aponta o pulso e o esquerdo usa."><g class="k "><rect x="24" y="58" width="70" height="70" rx="9"/><text class="l" x="36" y="87">Q</text><text class="a" x="34" y="114">esconde</text></g><g class="k w"><rect x="102" y="58" width="70" height="70" rx="9"/><text class="l" x="114" y="87">W</text></g><g class="k "><rect x="180" y="58" width="70" height="70" rx="9"/><text class="l" x="192" y="87">E</text><text class="a" x="190" y="114">age</text></g><g class="k n"><rect x="258" y="58" width="70" height="70" rx="9"/></g><g class="k "><rect x="336" y="58" width="70" height="70" rx="9"/><text class="l" x="348" y="87">T</text><text class="a" x="346" y="114">marca</text></g><g class="k n"><rect x="414" y="58" width="70" height="70" rx="9"/></g><g class="k w"><rect x="44" y="136" width="70" height="70" rx="9"/><text class="l" x="56" y="165">A</text></g><g class="k w"><rect x="122" y="136" width="70" height="70" rx="9"/><text class="l" x="134" y="165">S</text></g><g class="k w"><rect x="200" y="136" width="70" height="70" rx="9"/><text class="l" x="212" y="165">D</text></g><g class="k n"><rect x="278" y="136" width="70" height="70" rx="9"/></g><g class="k n"><rect x="356" y="136" width="70" height="70" rx="9"/></g><g class="k "><rect x="434" y="136" width="70" height="70" rx="9"/><text class="l" x="446" y="165">H</text><text class="a" x="444" y="192">isca</text></g><g class="k"><rect x="2" y="214" width="70" height="70" rx="9"/><text class="l m" x="11" y="243">Shift</text><text class="a" x="11" y="270">corre</text></g><g class="k "><rect x="80" y="214" width="70" height="70" rx="9"/><text class="l" x="92" y="243">Z</text><text class="a" x="90" y="270">assobia</text></g><g class="k "><rect x="158" y="214" width="70" height="70" rx="9"/><text class="l" x="170" y="243">X</text><text class="a" x="168" y="270">deita</text></g><g class="k "><rect x="236" y="214" width="70" height="70" rx="9"/><text class="l" x="248" y="243">C</text><text class="a" x="246" y="270">agacha</text></g><g class="k "><rect x="314" y="214" width="70" height="70" rx="9"/><text class="l" x="326" y="243">V</text><text class="a" x="324" y="270">visão</text></g><g class="k n"><rect x="392" y="214" width="70" height="70" rx="9"/></g><g class="k "><rect x="158" y="292" width="304" height="70" rx="9"/><text class="l" x="170" y="321">Espaço</text><text class="a" x="168" y="348">pula</text></g><g class="k mouse"><path d="M566 150a66 66 0 0 1 66-66V176H566z"/><path class="d" d="M642 84a66 66 0 0 1 66 66V176h-66z"/><path d="M566 184h142v44a71 71 0 0 1-142 0z"/><text class="a" x="582" y="158">usa</text><text class="a" x="652" y="158">aponta</text></g><g class="mao"><text x="106" y="30">anda</text><path d="M136 38c4 6 4 9 2 14m-5-6l5 7 7-5"/><text x="637" y="230" text-anchor="middle">olha em</text><text x="637" y="255" text-anchor="middle">volta</text><text x="637" y="66" text-anchor="middle">pulso eletrônico</text></g></svg>
+</section>
+
 <section class="instalar" id="baixar" aria-labelledby="t-inst">
-  <div><img class="icone" src="img/icone.png" width="264" height="264" alt="Ícone do Mata Fechada"><h2 id="t-inst">Instale no seu celular</h2>
+  <div><img class="icone" src="img/icone.png" width="264" height="264" alt="Ícone do Mata Fechada"><h2 id="t-inst">Ou instale no Android</h2>
     <a class="baixar" href="download/MataFechada.apk" download="MataFechada.apk">Baixar para Android</a>
     <small>Versão 2.1, 7,3 MB, para Android 9 ou mais novo.<br>SHA-256: e762a77238e593346b9389b8fe7b18c801bd755aa68f3b8ab324b4c4e69d8aae</small></div>
   <ol>

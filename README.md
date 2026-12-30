@@ -2,13 +2,14 @@
 
 # Mata Fechada
 
-Jogo 3D de infiltração para Android, sem armas e sem violência. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá.
+Jogo 3D de infiltração sem armas e sem violência, para jogar no navegador ou no Android. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá.
 
+- **Jogar no navegador:** https://drsdionatas.github.io/MataFechada-vitrine/jogar/
 - **Site:** https://drsdionatas.github.io/MataFechada-vitrine/
 - **APK mais recente:** https://drsdionatas.github.io/MataFechada-vitrine/download/MataFechada.apk
 
-Android 9 ou mais novo. Funciona sem internet e não pede nenhuma permissão.
+No navegador, funciona no computador (teclado e mouse ou controle) e no celular (toque), e abre sem internet depois da primeira vez. O app pede Android 9 ou mais novo, funciona sem internet e não pede nenhuma permissão.
 
-O código do jogo fica em um repositório privado; aqui ficam só o site e o APK.
+Aqui ficam o site, a versão de navegador (pasta `jogar/`) e o APK. O projeto do app Android fica em um repositório privado.
 
 História e personagens são inventados. O jogo não tem ligação com o Exército Brasileiro nem com a Prefeitura de Maringá. Traçado do parque baseado em dados © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright).
