@@ -5,6 +5,7 @@
 Jogo 3D de infiltração sem armas e sem violência, para jogar no navegador ou no Android. Uma missão só, de manhã ou de madrugada, dentro do Parque do Ingá, em Maringá.
 
 - **Jogar no navegador:** https://drsdionatas.github.io/MataFechada-vitrine/jogar/
+- **Trailer:** https://drsdionatas.github.io/MataFechada-vitrine/#trailer
 - **Site:** https://drsdionatas.github.io/MataFechada-vitrine/
 - **APK mais recente:** https://drsdionatas.github.io/MataFechada-vitrine/download/MataFechada.apk
 

@@ -36,6 +36,12 @@ p{max-width:56ch;text-wrap:pretty}
 .outro{background:rgba(9,15,20,.55);box-shadow:inset 0 0 0 1.5px rgba(236,238,228,.5)}
 .outro:hover{background:rgba(9,15,20,.55);box-shadow:inset 0 0 0 1.5px var(--luz)}
 
+.trailer{background:var(--noite);color:#e4e8df;padding:clamp(56px,9vh,104px) var(--lado)}
+.trailer h2{margin-bottom:clamp(22px,4vh,40px)}
+.trailer video{width:100%;max-width:calc(78svh*1920/804);margin:0 auto;height:auto;aspect-ratio:1920/804;background:#000}
+.trailer p{max-width:60ch;margin:18px auto 0;color:#aab3ad}
+.trailer p{margin-left:max(0px,calc((100% - 78svh*1920/804)/2))}
+.trailer h2{margin-left:max(0px,calc((100% - 78svh*1920/804)/2))}
 /* capa */
 .capa{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--noite);color:#eceee4;overflow:hidden}
 .capa .fundo,.capa .fundo img,.capa .fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -225,6 +231,11 @@ footer p{max-width:88ch}
 </header>
 
 <main>
+<section class="trailer" id="trailer" aria-labelledby="t-trailer">
+  <h2 id="t-trailer">Três da manhã, parque fechado</h2>
+  <video controls playsinline preload="none" poster="img/trailer.webp?v=1" width="1920" height="804" aria-label="Trailer do Mata Fechada, 39 segundos, com legenda na imagem"><source src="video/trailer.mp4?v=1" type="video/mp4"></video>
+  <p>Trailer de 39 segundos, gravado dentro do jogo. Aumente o som.</p>
+</section>
 <section class="rota" aria-labelledby="t-rota">
   <header>
     <h2 id="t-rota">Entre pela água, saia pelo portal</h2>
