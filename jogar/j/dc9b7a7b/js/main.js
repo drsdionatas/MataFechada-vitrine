@@ -37,8 +37,9 @@ const fonts = Promise.race([Promise.all(['400 60px "Caveat Brush"', '700 40px "S
 const build = f => { const g = new Mesh(); f(g); return g.build(); };
 
 async function boot() {
-  if (WEB) WEB.vai(); // começa a baixar os personagens assim que o código chega
-  if (!initGL(cv)) { fail('Este navegador não abriu o WebGL2, que o jogo precisa para desenhar a cena. Tente pelo Chrome, Edge ou Safari atualizado.'); return; }
+  // no computador, quase sempre é a aceleração de hardware desligada: sem ela o Chrome nem cria o contexto
+  if (!initGL(cv)) { fail('Este navegador não abriu o 3D do jogo (WebGL2). ' + (COARSE ? 'Atualize o navegador e o sistema do celular, depois recarregue a página.' : 'Nas configurações dele, ligue a aceleração de hardware e recarregue a página. Se não resolver, atualize o navegador ou tente outro.')); return; }
+  if (WEB) WEB.vai(); // começa a baixar os personagens assim que se sabe que o jogo vai abrir
   initSamplers(); if (COARSE) body.classList.add('touch'); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('A placa de vídeo reiniciou. Recarregue a página para voltar.'); });
   const q = URLQ.get('q') || cfg.q || partida();
   body.classList.remove('carregando'); await step(0.02, 'Abrindo a mata'); R = new Renderer(cv, q); R.setHora(hora()); R.compile(); await step(0.06, 'Plantando as árvores'); L.buildLayout(R.q.dens); await step(0.10, 'Molhando casca, pedra e folha'); R.tx = {}; R.tx.mat = await TX.buildMaterials(R.q.tex, k => step(0.10 + k * 0.30)); R.tx.fol = await TX.buildFoliage(R.q.fol, k => step(0.40 + k * 0.13)); R.tx.det = await TX.buildDetail(R.qname === 'baixa' ? 256 : 512, k => step(0.53 + k * 0.03)); await step(0.56, 'Vestindo o soldado'); R.tx.noise = TX.buildNoise(); R.tx.wn = TX.buildWaterNormal(); await step(0.60); R.tx.caus = TX.buildCaustics(16, 256); await fonts; await step(0.64, 'Pintando as placas'); R.tx.dec = TX.buildDecals(); await step(0.67, 'Assentando os paralelepípedos'); Object.assign(R.tx, SC.buildMaps()); R.map = L.T; R.waterY = L.WATER; R.terrain = SC.buildTerrainMesh(); R.water = SC.buildWater(); await step(0.73, 'Estacionando a Maria Fumaça'); SC.buildLandmarks(R); await step(0.80, 'Espalhando a neblina'); SC.buildVegetationSets(R, R.tx, R.q); await step(0.86, 'Posicionando os vigias');

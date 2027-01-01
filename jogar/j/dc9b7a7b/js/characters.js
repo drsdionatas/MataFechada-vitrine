@@ -60,11 +60,11 @@ export function gait(p, ph, v, c, dir, t, o = {}) {
   const alto = Wc ? m4(bacia(f, Wa), bacia(f, Wc), run) : bacia(f, Wa), baixo = Wv ? m4(bacia(f, Wg), bacia(f, Wv), vu) : bacia(f, Wg), br = Math.sin(t * 1.7) * 0.004;
   // parado em pé o peso descansa num lado; parado agachado, um pé à frente e o calcanhar de trás erguido
   const peso = Math.sin(t * 0.42) * 0.014, B = m4([lerp(alto[0], peso, pa), lerp(alto[1], 0.966, pa), alto[2] * mv, lerp(alto[3], peso * 1.6, pa)], [lerp(baixo[0], 0.015, pa), lerp(baixo[1], 0.525, pa), baixo[2] * mv, baixo[3] * mv], c);
-  const inc = lerp(lerp(0.035 + 0.030 * v * mv, 0.10 + 0.030 * v, run) * (re ? -0.35 : 1 - 0.6 * lado), lerp(0.62, lerp(0.74, 0.98, vu), mv), c), gi = pa * c * 0.13, tw = B[2] * (1 - 0.7 * lado), tor = -tw * lerp(1.75, 1.95, run * (1 - c)); // tor: o peito gira contra o quadril
+  const inc = lerp(lerp(0.035 + 0.075 * v * mv, 0.14 + 0.034 * v, run) * (re ? -0.35 : 1 - 0.6 * lado), lerp(0.62, lerp(0.86, 0.98, vu), mv), c), gi = pa * c * 0.13, tw = B[2] * (1 - 0.7 * lado), tor = -tw * lerp(1.75, 1.95, run * (1 - c)); // tor: o peito gira contra o quadril
   set(p, I.pel, [B[0], B[1] + br, lerp(0.012 * mv + 0.02 * run, lerp(-0.085, -0.115, mv), c)]);
   set(p, I.pr, [inc * 0.46, tw - gi, B[3] - dx * 0.05 * run * (1 - c)]); set(p, I.sp, [inc * 0.30 + br * 2, tor * 0.45 + gi * 0.5, -B[3] * 0.55]); set(p, I.ch, [inc * 0.24 - br * 3, tor * 0.55 + gi * 0.5, -B[3] * 0.65]);
   set(p, I.nk, [-inc * 0.42, (-tw - tor) * 0.45, 0]); set(p, I.hd, [-inc * 0.44, (-tw - tor) * 0.55, B[3] * 0.2]); // a cabeça fica firme, olhando para onde vai
-  const wd = lerp(lerp(lerp(0.078, 0.052, run), 0.112, pa), lerp(lerp(0.122, 0.105, vu), 0.150, pa), c), cz = lerp(-0.02 * mv - 0.05 * run, 0.045 * mv, c), Da = Wc ? lerp(Wa.D, Wc.D, run) : Wa.D, Dg = Wv ? lerp(Wg.D, Wv.D, vu) : Wg.D, DD = lerp(Da, Dg, c);
+  const wd = lerp(lerp(lerp(0.060, 0.046, run), 0.100, pa), lerp(lerp(0.092, 0.085, vu), 0.140, pa), c), cz = lerp(-0.02 * mv - 0.05 * run, 0.045 * mv, c), Da = Wc ? lerp(Wa.D, Wc.D, run) : Wa.D, Dg = Wv ? lerp(Wg.D, Wv.D, vu) : Wg.D, DD = lerp(Da, Dg, c);
   for (const [s, F, r, tt, k, of, ap] of LE) {
     const q = (f + of) % 1; p[ap] = mv < 0.10 || q < DD ? 1 : 0; const A = c < 1 ? (Wc ? m4(peAndar(q, Wa), peCorrer(q, Wc), run) : peAndar(q, Wa)) : null, G = c > 0 ? (Wv ? m4(peAndar(q, Wg), peCorrer(q, Wv), vu) : peAndar(q, Wg)) : null, N = A && G ? m4(A, G, c) : A || G;
     const atras = pa * c * (s < 0 ? 1 : 0), e = lerp(1, 0.35, lado), pt = N[2] * mv * e + atras * 0.62, st = pa * lerp(0.030 * s, s > 0 ? 0.215 : -0.165, c), turn = s * lerp(lerp(0.10, 0.05, run), 0.15, Math.max(c, pa * 0.6)) - atras * 0.22;
@@ -76,7 +76,7 @@ export function gait(p, ph, v, c, dir, t, o = {}) {
 export function armsFree(p, ph, v, c, k = [1, 1]) {
   const run = correndo(v, c), f = disparada(v), mv = smooth(0.1, 1.3, v), [C, q] = chestOf(p), inc = p[I.pr] + p[I.sp] + p[I.ch];
   for (const [s, h, e, w, i] of [[1, I.hL, I.eL, I.wL, 0], [-1, I.hR, I.eR, I.wR, 1]]) {
-    const g = -s * Math.cos((ph - lerp(0.045, 0.02, run)) * TAU), am = k[i], a = lerp((g * lerp(0.30, 0.46, sat((v - 1) / 1.1)) * mv + 0.02) * am - inc * 0.7, g * lerp(0.50, 0.74, f) - lerp(0.20, 0.30, f), run), dob = lerp(0.24 + 0.26 * mv * (g * 0.5 + 0.5) + (1 - am) * 0.30, lerp(1.42, 1.62, f) + g * 0.24, run);
+    const g = -s * Math.cos((ph - lerp(0.045, 0.02, run)) * TAU), am = k[i], a = lerp((g * lerp(0.28, 0.40, sat((v - 1) / 1.1)) * mv + 0.02) * am - inc * 0.7, g * lerp(0.50, 0.74, f) - lerp(0.20, 0.30, f), run), dob = lerp(0.26 + 0.34 * mv * (g * 0.5 + 0.5) + (1 - am) * 0.30, lerp(1.42, 1.62, f) + g * 0.24, run);
     const u = [s * lerp(0.17, 0.22, run), -Math.cos(a), Math.sin(a)], d = [s * lerp(0.03, -0.20 - Math.max(0, g) * 0.24, run), -Math.cos(a + dob), Math.sin(a + dob)], S = [s * 0.205, 0.155, 0], hp = add(add(S, mul(norm(u), L1)), mul(norm(d), L2));
     set(p, h, add(C, qrot(q, hp))); set(p, e, qrot(q, [s * 0.45, -0.3, -1])); p[w] = 0;
   }

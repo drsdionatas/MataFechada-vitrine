@@ -16,7 +16,7 @@ h1{font:400 clamp(54px,11.5vmin + 2vw,132px)/.88 "Saira Stencil One",var(--ar);m
 #capa .tit{margin-top:auto}#gira{display:none;color:#aab4b2;font-size:16px}.tit p{margin-top:14px;max-width:34ch;font-size:clamp(17px,1.2vw + 12px,21px);line-height:1.35;color:#ccd3cf}
 #aviso{max-width:44ch;padding-left:12px;border-left:3px solid var(--sus);color:#f7e3b8;font-size:17px;line-height:1.35}#carga button{margin-top:14px;min-height:46px;padding:9px 22px;font-size:19px;font-weight:700;background:var(--torii);color:#fff;border-radius:3px}
 #poster{position:fixed;inset:0;transition:opacity .9s}#poster img{width:100%;height:100%;object-fit:cover;display:block}#poster.sai{opacity:0}
-#carga{width:min(380px,80vw)}.bar{height:4px;background:rgba(236,238,228,.16)}.bar i{display:block;height:100%;width:0;background:var(--cal);transition:width .25s}#cargaT{margin-top:9px;color:#aab4b2}
+#carga{width:min(380px,80vw)}.bar{height:4px;background:rgba(236,238,228,.16)}.bar i{display:block;height:100%;width:0;background:var(--cal);transition:width .25s}#cargaT{margin-top:9px;color:#aab4b2;text-shadow:0 1px 6px #000a}[data-s=erro] .bar{display:none}[data-s=erro] #cargaT{padding-left:12px;border-left:3px solid var(--sus);color:#f7e3b8;line-height:1.35;text-shadow:0 1px 8px #000d}
 #menu{display:grid;gap:10px;width:min(480px,100%);justify-items:start}#menu .row,.tela .row{display:flex;gap:6px;flex-wrap:wrap}
 #menu button,.tela nav button{min-height:46px;padding:9px 16px;font-size:18px;font-weight:600;background:rgba(10,16,22,.55);border-radius:3px;transition:background .15s}
 #menu button:hover,.tela nav button:hover,#painel button:hover{background:rgba(236,238,228,.17)}
